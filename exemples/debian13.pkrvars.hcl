@@ -59,6 +59,7 @@ net_dns         = "1.1.1.1"
 timezone        = "Europe/Paris"
 keyboard_layout = "fr"
 filesystem_type = "xfs"
+disk_swap_size  = 4096
 
 ### Connection: the answer file does not install the QEMU agent, so Packer needs the IP address
 qemu_agent = false

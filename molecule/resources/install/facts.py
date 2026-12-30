@@ -47,6 +47,7 @@ facts = {
         os.path.basename(disk): int(find(r"(\d+)", disk + "/size") or 0) // 2048
         for disk in glob.glob("/sys/block/[sv]d*")
     },
+    "swap_mb": round(int(find(r"SwapTotal: +(\d+)", "/proc/meminfo") or 0) / 1024),
     "root_filesystem": run(["findmnt", "-no", "FSTYPE", "/"]),
     "cd_mounted": run(["findmnt", "-rno", "TARGET", "-t", "iso9660"]).split(),
     "timezone": os.path.realpath("/etc/localtime").replace("/usr/share/zoneinfo/", ""),

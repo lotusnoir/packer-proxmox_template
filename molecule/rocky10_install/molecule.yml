@@ -58,6 +58,7 @@ provisioner:
         test_expected_disk: sda
         test_expected_disk_mb: 20480
         test_expected_root_filesystem: xfs
+        test_expected_swap_mb: 4096
         # Arguments expected on the command line of the installer, for each media
         test_installer_args:
           cd: inst.ks=cdrom:/ks10.cfg

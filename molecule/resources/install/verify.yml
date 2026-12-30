@@ -23,6 +23,7 @@
           - __facts.efi == test_expected_efi
           - __facts.disk_mb == {test_expected_disk: test_expected_disk_mb}
           - __facts.root_filesystem == test_expected_root_filesystem
+          - (__facts.swap_mb - test_expected_swap_mb) | abs < 32   # rounded to the extents of LVM
           - __facts.timezone == 'Europe/Paris'
           - __facts.keyboard == 'fr'
           - __facts.vmtools or test_module != 'packer-vsphere_template'   # they give the IP address of the VM to vCenter
